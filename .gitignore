@@ -1,0 +1,18 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# Training artifacts
+checkpoints/
+logs/
+
+# Notebook / editor
+.ipynb_checkpoints/
+.DS_Store
+
