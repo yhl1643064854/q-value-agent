@@ -1,0 +1,9 @@
+{
+  "backbone": "local",
+  "num_samples": 300,
+  "mcts_iterations": 30,
+  "num_actions": 5,
+  "avg_reward": 0.46252961473280046,
+  "total_preference_pairs": 141,
+  "elapsed_seconds": 15020.07592844963
+}

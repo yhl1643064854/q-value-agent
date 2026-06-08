@@ -1,0 +1,12 @@
+{
+  "input": "data/mcts_output/preference_data.jsonl",
+  "output": "data/mcts_output/preference_data_clean.jsonl",
+  "min_q_gap": 0.2,
+  "keep_verbose": false,
+  "total_input": 141,
+  "dropped_q_gap": 20,
+  "dropped_verbose": 22,
+  "kept": 99,
+  "kept_avg_q_gap": 0.7580843953551893,
+  "kept_multi_step": 1
+}

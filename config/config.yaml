@@ -1,0 +1,92 @@
+# Q-Value Agent Configuration
+# Reproduction of "Enhancing Decision-Making for LLM Agents via Step-Level Q-Value Models"
+#
+# AutoDL 环境建议先执行（数据集/模型下载走国内镜像）:
+#   export HF_ENDPOINT=https://hf-mirror.com
+#   export HF_HUB_OFFLINE=1   # HotPotQA 已缓存后可离线加载
+
+# ============ Agent LLM ============
+agent:
+  # Active backbone. Switch between providers by changing this line:
+  #   local | mimo-v2-flash | mimo-v2.5 | deepseek-v4-flash
+  backbone: "local"
+  # For local models (32GB 显存，使用 fp16 全精度加载)
+  model_path: "/root/autodl-tmp/Qwen2.5/text-generation-webui/models/Qwen2.5-7B-Instruct"
+  quantize_4bit: false
+  max_context_length: 4096
+  temperature: 0.8  # High temperature for diverse action sampling
+  max_new_tokens: 2048  # Reasoning models need room for thinking tokens
+  # API rate-limit handling (429 Too Many Requests)
+  api_retry_max: 6           # Max retries per request
+  api_retry_base_delay: 3.0  # Exponential backoff base (seconds)
+  api_min_interval: 1.0       # Min seconds between consecutive API calls
+  # API provider credentials (auto-selected by backbone prefix)
+  providers:
+    mimo:
+      api_key: "sk-clqg6zmf6uod5l8gvor2p5ptk5on84ouucunkm1fivgxx4zh"
+      api_base: "https://api.xiaomimimo.com/v1"
+    deepseek:
+      api_key: "sk-4bb81e595597470ea6c3a90878a48fdf"
+      api_base: "https://api.deepseek.com/v1"
+  # Optional override; if empty, uses `backbone` as the API model name.
+  api_model_name: ""
+
+# ============ Q-Value Model ============
+q_model:
+  # Smaller model for Q-value estimation
+  model_path: "Qwen/Qwen2.5-1.5B-Instruct"
+  # Alternative: "microsoft/phi-1_5"
+  max_context_length: 4096
+  # DPO hyperparameters
+  beta: 0.1  # KL regularization coefficient
+  learning_rate: 5.0e-7
+  batch_size: 8
+  num_epochs: 2
+  # LoRA config (for 4060 8G training)
+  use_lora: true
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+
+# ============ MCTS ============
+mcts:
+  num_iterations: 30       # MCTS iterations per instruction
+  num_actions: 5           # Candidate actions per expansion (n)
+  exploration_weight: 1.0  # η in UCT formula
+  max_rollout_depth: 7     # Max steps for rollout evaluation
+  max_tree_depth: 10       # Max depth of decision tree
+
+# ============ Environment ============
+environment:
+  # HotPotQA settings
+  hotpotqa:
+    train_size: 1000
+    val_size: 100
+    test_size: 100
+    max_steps: 7
+    reward_type: "f1"  # "exact_match" or "f1"
+  # WebShop settings (for later)
+  webshop:
+    server_url: "http://localhost:3000"
+    max_steps: 10
+
+# ============ Training ============
+training:
+  output_dir: "./checkpoints"
+  logging_dir: "./logs"
+  save_steps: 100
+  eval_steps: 50
+  gradient_accumulation_steps: 4
+  warmup_steps: 50
+  seed: 42
+
+# ============ Inference ============
+inference:
+  num_candidates: 5  # Best-of-N candidates
+  temperature: 0.8
+  max_new_tokens: 256
+
+# ============ Evaluation ============
+evaluation:
+  test_size: 100
+  num_candidates_list: [1, 3, 5, 7]  # Ablation over n

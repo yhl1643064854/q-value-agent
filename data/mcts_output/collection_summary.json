@@ -1,0 +1,6 @@
+{
+  "num_instructions": 300,
+  "num_preference_pairs": 141,
+  "avg_reward": 0.4625296147328006,
+  "avg_prefs_per_instruction": 0.47
+}
