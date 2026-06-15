@@ -23,10 +23,10 @@ agent:
   # API provider credentials (auto-selected by backbone prefix)
   providers:
     mimo:
-      api_key: "sk-clqg6zmf6uod5l8gvor2p5ptk5on84ouucunkm1fivgxx4zh"
+      api_key: ""
       api_base: "https://api.xiaomimimo.com/v1"
     deepseek:
-      api_key: "sk-4bb81e595597470ea6c3a90878a48fdf"
+      api_key: ""
       api_base: "https://api.deepseek.com/v1"
   # Optional override; if empty, uses `backbone` as the API model name.
   api_model_name: ""
